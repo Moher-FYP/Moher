@@ -27,7 +27,13 @@ for port in 8545 4000 3000 3001 3002; do
 done
 
 # Stop every process this script started, whatever way it ends.
-trap 'echo; echo "Stopping…"; kill 0 2>/dev/null' EXIT INT TERM
+cleanup() {
+  trap "" EXIT INT TERM # once only: kill 0 below signals this script too
+  echo
+  echo "Stopping…"
+  kill 0 2>/dev/null
+}
+trap cleanup EXIT INT TERM
 
 # wait_for <what> <seconds> <command…>: retries the command once a second.
 wait_for() {
