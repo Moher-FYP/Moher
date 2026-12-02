@@ -47,3 +47,6 @@ contracts/broadcast/**/*.lock
 
 # Acceptance-run output (logs and exports; may name test customers)
 uat/out/
+
+# pnpm phone logs
+.phone/

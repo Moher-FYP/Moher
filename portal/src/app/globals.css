@@ -5,8 +5,10 @@ html {
   color-scheme: light;
 }
 
+/* The film's gold contour lines, still (public/contours.svg): the portal is a work tool, so
+   nothing moves behind the figures. */
 body {
-  background: var(--color-canvas);
+  background: var(--color-canvas) url("/contours.svg") center / cover fixed no-repeat;
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;

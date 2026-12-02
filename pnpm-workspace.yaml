@@ -19,9 +19,12 @@ onlyBuiltDependencies:
 # zod (via eslint-config-next) had an advisory published in November 2026; it is a development
 # tool, never shipped, and the override moves it to the fixed release. vite, which vitest uses,
 # is pinned to a fixed release directly in api/ and sdk/ (a peer dependency is not overridden).
+# ws (via viem, in the API) had a memory-exhaustion advisory published in December 2026
+# (GHSA-37g9-w4hg-h9qr); the API never opens a WebSocket, and the override moves it to the fix.
 overrides:
   "uuid@<11.1.1": ^11.1.1
   "zod@<4.6.6": ^4.6.7
+  "ws@>=8.0.0 <8.23.0": ^8.23.0
 
 # picomatch (via eslint-config-next's file globbing) has a ReDoS advisory with no fixed release
 # yet. It only ever matches this repository's own file paths while linting, never user input,

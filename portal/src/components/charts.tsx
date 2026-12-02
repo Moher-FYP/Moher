@@ -37,18 +37,22 @@ export function niceTicks(lo: number, hi: number, count = 4): number[] {
 }
 
 function ScreenReaderTable({ caption, rows }: { caption: string; rows: [string, string][] }) {
+  // sr-only sits on a wrapper: a table ignores width and overflow, so on its own it would still
+  // widen the page on a phone.
   return (
-    <table className="sr-only">
-      <caption>{caption}</caption>
-      <tbody>
-        {rows.map(([a, b], i) => (
-          <tr key={i}>
-            <th scope="row">{a}</th>
-            <td>{b}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="sr-only">
+      <table>
+        <caption>{caption}</caption>
+        <tbody>
+          {rows.map(([a, b], i) => (
+            <tr key={i}>
+              <th scope="row">{a}</th>
+              <td>{b}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

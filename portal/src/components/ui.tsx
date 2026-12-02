@@ -26,7 +26,7 @@ export function PageHeader({
         </h1>
         {subtitle ? <p className="mt-1 text-sm text-ink-soft">{subtitle}</p> : null}
       </div>
-      {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+      {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>
   );
 }
@@ -94,7 +94,7 @@ export function Badge({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${TONES[tone]}`}
+      className={`inline-flex max-w-full items-center rounded-[10px] px-2 py-0.5 text-xs font-medium [overflow-wrap:anywhere] ${TONES[tone]}`}
     >
       {children}
     </span>
@@ -175,8 +175,9 @@ export const inputClass =
 
 export function Table({ head, children }: { head: string[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+    <div className="-mx-5 overflow-x-auto px-5">
+      {/* On a phone the table keeps readable columns and scrolls sideways instead of squeezing. */}
+      <table className="w-full min-w-[640px] text-left text-sm">
         <thead>
           <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-faint">
             {head.map((h) => (

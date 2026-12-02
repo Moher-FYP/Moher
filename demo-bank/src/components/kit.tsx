@@ -167,23 +167,26 @@ export function Seal({
   );
 }
 
-/** "MOHAR Bank" + seal: the partner's wordmark. */
+/**
+ * The mohar logo (brand kit, logo B): lowercase "mohar" in Poppins 800 with the orange seal set
+ * tight beside it, so the two read as one mark, then the partner's word.
+ */
 export function Wordmark({ word, size = 24 }: { word: string; size?: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
+    <span className="inline-flex items-center">
       <span
-        className="font-mark leading-none tracking-[-0.01em] text-ink"
+        className="font-mark leading-none font-extrabold tracking-[-0.04em] text-ink"
         style={{ fontSize: size }}
       >
-        MOHAR
+        mohar
       </span>
+      <Seal height={Math.round(size * 1.05)} className="ml-0.5 text-seal" />
       <span
-        className="font-display font-bold tracking-[-0.01em] text-ink-soft"
-        style={{ fontSize: Math.round(size * 0.72) }}
+        className="ml-2 rounded-full bg-chip px-2 py-0.5 font-semibold text-label"
+        style={{ fontSize: Math.max(11, Math.round(size * 0.5)) }}
       >
         {word}
       </span>
-      <Seal height={Math.round(size * 0.9)} />
     </span>
   );
 }
@@ -194,9 +197,9 @@ export function Wordmark({ word, size = 24 }: { word: string; size?: number }) {
 export const primaryButton =
   "flex h-14 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-[17px] font-bold text-on-primary transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40";
 
-/** Secondary: white with a line. */
+/** Secondary: a cocoa outline on the page. */
 export const quietButton =
-  "ring-line-strong flex h-13 w-full items-center justify-center gap-2 rounded-full bg-surface px-6 text-base font-bold text-ink transition hover:bg-page disabled:opacity-40";
+  "flex h-13 w-full items-center justify-center gap-2 rounded-full px-6 text-base font-bold text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] transition hover:bg-card disabled:opacity-40";
 
 /** A text field or select, 52 px tall. */
 export const fieldClass =
@@ -209,21 +212,26 @@ export function BackHeader({
   title,
   backHref,
   right,
+  dark,
 }: {
   title: string;
   backHref: string;
   right?: ReactNode;
+  /** On the dark proof screen. */
+  dark?: boolean;
 }) {
   return (
     <header className="flex items-center gap-3 px-5 pt-4 pb-2 print:hidden">
       <Link
         href={backHref}
         aria-label="Back"
-        className="ring-line grid size-11 shrink-0 place-items-center rounded-full bg-surface text-ink hover:bg-page"
+        className={`grid size-11 shrink-0 place-items-center rounded-full ${
+          dark ? "bg-night-raised text-cream hover:bg-night-line" : "bg-chip text-ink hover:bg-line"
+        }`}
       >
         <Icon name="back" size={20} />
       </Link>
-      <h1 className="min-w-0 flex-1 truncate font-display text-xl font-extrabold tracking-[-0.02em]">
+      <h1 className="min-w-0 flex-1 truncate font-display text-lg font-bold tracking-[-0.02em]">
         {title}
       </h1>
       {right}
@@ -283,10 +291,10 @@ export function GoldCard({
       aria-label={label}
       className="gold-card settle-in relative overflow-hidden rounded-[28px] px-[22px] pt-[22px] pb-5"
     >
-      <span className="absolute top-5 right-5 text-[#3c2300] opacity-[0.28]">
-        <Seal height={40} className="" />
+      <span className="absolute top-5 right-5 text-seal opacity-[0.35]">
+        <Seal height={30} className="" />
       </span>
-      <p className="text-sm font-bold text-[#3d2a06]">{label}</p>
+      <p className="text-sm font-medium text-label">{label}</p>
       <p
         className="mt-2 font-display leading-none font-extrabold tracking-[-0.035em]"
         style={{ fontSize: big }}
@@ -297,10 +305,10 @@ export function GoldCard({
           g
         </span>
       </p>
-      <p className="mt-2 text-lg font-bold">{pkr}</p>
-      <p className="mt-4 pr-24 text-[13px] font-semibold text-[#3d2a06]">{sub}</p>
+      <p className="mt-2 text-lg font-bold text-gold">{pkr}</p>
+      <p className="mt-4 pr-24 text-[13px] font-medium text-label">{sub}</p>
       {delta ? (
-        <span className="absolute right-5 bottom-[18px] rounded-full bg-white/55 px-2.5 py-1 text-[13px] font-bold text-[#1f5132]">
+        <span className="absolute right-5 bottom-[18px] rounded-full bg-ink px-2.5 py-1 text-[13px] font-bold text-cream">
           {delta}
         </span>
       ) : null}
