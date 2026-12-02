@@ -11,6 +11,8 @@ const phoneHosts = (process.env.PHONE_HOSTS ?? "")
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: phoneHosts,
+  // No Next.js badge over the app while it is shown on a phone or projected at the viva.
+  devIndicators: false,
   experimental: { serverActions: { allowedOrigins: phoneHosts } },
   async headers() {
     return [

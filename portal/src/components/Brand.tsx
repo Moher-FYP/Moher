@@ -31,7 +31,9 @@ export function Wordmark({ size = 22 }: { size?: number }) {
         mohar
       </span>
       <Seal height={Math.round(size * 1.05)} />
-      <span className="ml-1 text-xs font-semibold text-ink-faint">Partner Portal</span>
+      <span className="ml-1 text-xs font-semibold whitespace-nowrap text-ink-faint">
+        Partner Portal
+      </span>
     </span>
   );
 }
