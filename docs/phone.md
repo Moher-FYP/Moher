@@ -32,6 +32,14 @@ installable) and prints each address with a QR code. Scan it, then in Chrome: me
 **Install app**. Installed, each app opens full screen from its own icon and shows in the phone's
 app list. Ctrl+C stops everything; logs are in `.phone/`.
 
+The local chain is saved to `.phone/chain-state.json` when it stops (and every 10 seconds), and
+the next `pnpm phone` continues from it: same contracts, balances and history, and the API keeps
+its records because the chain's first block is unchanged. To start again from nothing:
+
+```bash
+pnpm phone --fresh
+```
+
 ## By hand (what the script does)
 
 1. Start the tunnels first, one terminal each, and note the `https://….trycloudflare.com`

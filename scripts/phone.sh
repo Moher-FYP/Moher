@@ -2,7 +2,8 @@
 #
 # One command to show MOHAR Bank, MOHAR Wallet and the partner portal on a phone (docs/phone.md).
 #
-#   pnpm phone
+#   pnpm phone            continue where you left off (same chain, balances and history)
+#   pnpm phone --fresh    start again from an empty chain
 #
 # Starts a Cloudflare quick tunnel per app, the local chain, the contracts, the API and the three
 # apps; then checks every phone address end to end (through Cloudflare, as the phone will) and
@@ -13,8 +14,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 LOGS=.phone
+# The local chain is saved here when it stops (and every 10 s), and loaded on the next start.
+CHAIN_STATE=$LOGS/chain-state.json
 mkdir -p "$LOGS"
 rm -f "$LOGS"/*.log
+if [[ "${1:-}" == "--fresh" ]]; then
+  rm -f "$CHAIN_STATE"
+  echo "Starting fresh: empty chain, new contracts."
+fi
 
 for tool in anvil forge cloudflared curl; do
   command -v "$tool" >/dev/null || { echo "Missing $tool: see docs/phone.md" >&2; exit 1; }
@@ -28,12 +35,12 @@ done
 
 # Stop every process this script started, whatever way it ends.
 cleanup() {
-  trap "" EXIT INT TERM # once only: kill 0 below signals this script too
+  trap "" EXIT INT TERM HUP # once only: kill 0 below signals this script too
   echo
   echo "Stopping…"
   kill 0 2>/dev/null
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT INT TERM HUP
 
 # wait_for <what> <seconds> <command…>: retries the command once a second.
 wait_for() {
@@ -62,12 +69,25 @@ for name in bank wallet portal; do
 done
 
 echo "2/5 Chain and contracts"
-anvil --silent >"$LOGS/chain.log" 2>&1 &
+anvil --silent --state "$CHAIN_STATE" --state-interval 10 >"$LOGS/chain.log" 2>&1 &
 wait_for "chain" 30 curl -sf -X POST -H 'content-type: application/json' \
   --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' http://127.0.0.1:8545
-(cd contracts && forge script script/Deploy.s.sol --rpc-url local --broadcast) >"$LOGS/deploy.log" 2>&1 ||
-  { echo "  ✗ deploy failed: see $LOGS/deploy.log" >&2; exit 1; }
-echo "  ✓ contracts deployed"
+# A saved chain already has the contracts: deploying again would give new addresses and an
+# empty token, so deploy only when the token from the last deployment is not on this chain.
+token=$(node -e 'try{console.log(require("./contracts/deployments/31337.json").moharToken)}catch{}')
+code=""
+if [[ -n "$token" ]]; then
+  code=$(curl -sf -X POST -H 'content-type: application/json' \
+    --data "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getCode\",\"params\":[\"$token\",\"latest\"]}" \
+    http://127.0.0.1:8545 | grep -o '"result":"0x[0-9a-f]\+' || true)
+fi
+if [[ -n "$code" ]]; then
+  echo "  ✓ continuing the saved chain (balances and history kept)"
+else
+  (cd contracts && forge script script/Deploy.s.sol --rpc-url local --broadcast) >"$LOGS/deploy.log" 2>&1 ||
+    { echo "  ✗ deploy failed: see $LOGS/deploy.log" >&2; exit 1; }
+  echo "  ✓ contracts deployed (new chain)"
+fi
 
 echo "3/5 API"
 PORTAL_ORIGINS="http://localhost:3002,${URL[portal]}" \
