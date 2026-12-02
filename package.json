@@ -21,7 +21,8 @@
     "contracts:deploy:local": "cd contracts && forge script script/Deploy.s.sol --rpc-url local --broadcast",
     "test:e2e": "pnpm --filter @mohar/api test:e2e",
     "uat": "pnpm --filter @mohar/uat local --",
-    "uat:amoy": "pnpm --filter @mohar/uat amoy --"
+    "uat:amoy": "pnpm --filter @mohar/uat amoy --",
+    "phone": "bash scripts/phone.sh"
   },
   "devDependencies": {
     "@redocly/cli": "^2.57.0",
