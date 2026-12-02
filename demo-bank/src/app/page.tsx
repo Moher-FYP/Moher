@@ -1,9 +1,9 @@
 import { MoharApiError, type Transaction } from "@mohar/sdk";
 import Link from "next/link";
 import { connection } from "next/server";
+import { Gold3D } from "@/components/Gold3D";
 import {
   ActivityRow,
-  GoldCard,
   HomeHeader,
   Icon,
   Panel,
@@ -65,32 +65,45 @@ export default async function Home() {
 
   const { balance, activity, walletId } = data;
   const actions: [string, IconName, string, string][] = [
-    ["Buy", "buy", "/buy", "bg-seal text-[#1a0f05]"],
-    ["Sell", "sell", "/sell", "bg-sand text-ink"],
-    ["Send", "send", "/send", "bg-sky text-ink"],
+    ["Buy", "buy", "/buy", "bg-primary text-on-primary hover:brightness-110"],
+    ["Sell", "sell", "/sell", "text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-card"],
+    ["Send", "send", "/send", "text-ink shadow-[inset_0_0_0_2px_var(--color-ink)] hover:bg-card"],
   ];
 
   return (
     <>
       {header}
-      <div className="flex flex-col gap-3.5 px-5 pt-2 pb-6">
-        <p className="text-[15px] text-ink-soft">Assalam-o-alaikum, {customer.firstName}</p>
-
-        <GoldCard
-          grams={gramsFigure(balance.grams)}
-          title={`${balance.grams} g`}
-          pkr={`≈ ${pkrWhole(balance.valuePkr)}`}
-          sub={`≈ ${tola(balance.grams)} tola · ${pkrWhole(balance.price.pricePerGramPkr)} per gram`}
-        />
+      <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
+        <section aria-label="Gold savings" className="settle-in">
+          <Gold3D
+            scene="coin"
+            label="A gold mohur coin, turning slowly"
+            className="block h-[150px] w-full"
+          />
+          <p className="mt-1 text-sm font-medium text-label">Your gold</p>
+          <p
+            className="mt-1 font-display text-[52px] leading-[1.02] font-extrabold tracking-[-0.045em]"
+            title={`${balance.grams} g`}
+          >
+            {gramsFigure(balance.grams)}
+            <span className="ml-1 text-[28px] font-bold">g</span>
+          </p>
+          <p className="mt-1 text-xl font-bold tracking-[-0.02em] text-gold">
+            ≈ {pkrWhole(balance.valuePkr)}
+          </p>
+          <p className="mt-1 text-[13px] text-label">
+            ≈ {tola(balance.grams)} tola · {pkrWhole(balance.price.pricePerGramPkr)} per gram
+          </p>
+        </section>
 
         <nav aria-label="Gold actions" className="grid grid-cols-3 gap-2.5">
-          {actions.map(([label, icon, href, tone]) => (
+          {actions.map(([label, icon, href, style]) => (
             <Link
               key={href}
               href={href}
-              className="ring-line flex flex-col items-center gap-2 rounded-[22px] bg-surface px-1.5 pt-3.5 pb-3 text-sm font-bold text-ink hover:bg-page"
+              className={`flex h-14 items-center justify-center gap-1.5 rounded-full text-[15px] font-bold transition ${style}`}
             >
-              <RoundIcon name={icon} tone={tone} size={42} />
+              <Icon name={icon} size={18} />
               {label}
             </Link>
           ))}
@@ -98,16 +111,15 @@ export default async function Home() {
 
         <Link
           href="/verify"
-          className="flex items-center gap-3 rounded-[22px] bg-sage px-4 py-3.5 text-ink hover:brightness-[0.98]"
+          className="flex items-center gap-3 rounded-[22px] bg-ink px-5 py-4 text-cream hover:bg-[#3a2c22]"
         >
-          <RoundIcon name="shield" tone="bg-white/75 text-ok" size={40} />
           <span className="flex-1">
-            <span className="block font-bold">Your gold is in the vault</span>
-            <span className="text-[13px] text-[#3f4a3c]">
-              In your name, checked after each trade
+            <span className="block font-bold">Every gram backed</span>
+            <span className="text-[13px] text-night-soft">
+              In your name, checked after every trade
             </span>
           </span>
-          <Icon name="chev" size={18} />
+          <span className="text-sm font-bold text-[#ff8a45]">See proof</span>
         </Link>
 
         <Panel className="px-[18px] pt-4 pb-1.5">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Gold3D } from "@/components/Gold3D";
 import { signIn } from "@/app/actions";
 import {
   Actions,
@@ -22,7 +23,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
     <>
       <section className="mx-4 mt-3 rounded-[32px] bg-hero px-6 pt-[26px] pb-6">
         <Wordmark word={p.word} size={28} />
-        <h1 className="mt-7 font-display text-[36px] leading-[1.02] font-extrabold tracking-[-0.035em]">
+        <Gold3D scene="coin" className="mt-2 block h-[130px] w-full" />
+        <h1 className="mt-2 font-display text-[36px] leading-[1.02] font-extrabold tracking-[-0.035em]">
           Save in real gold, from Rs&nbsp;{p.fromPkr.toLocaleString("en-PK")}
         </h1>
         <p className="mt-3 text-[15px] text-ink-soft">{p.tagline}.</p>

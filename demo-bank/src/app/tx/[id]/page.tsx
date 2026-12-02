@@ -9,12 +9,12 @@ import {
   Icon,
   Panel,
   RoundIcon,
-  Seal,
   Stepper,
   primaryButton,
   quietButton,
   type Step,
 } from "@/components/kit";
+import { Gold3D } from "@/components/Gold3D";
 import { TxWatcher } from "@/components/TxStatus";
 import { grams, gramsFigure, pkr, pkrWhole, shortHash, when } from "@/lib/format";
 import { getMohar } from "@/lib/mohar";
@@ -103,11 +103,7 @@ function Settling({ txn }: { txn: Transaction }) {
       <BackHeader title={SETTLING_TITLE[txn.type]} backHref="/" />
       <div className="flex flex-col gap-4 px-5 pt-2">
         <section className="pt-[18px] pb-1.5 text-center">
-          <div className="mx-auto grid size-24 place-items-center rounded-full bg-sand">
-            <span className="pulse-seal">
-              <Seal height={40} />
-            </span>
-          </div>
+          <Gold3D scene="coin" className="mx-auto block h-[120px] w-full" />
           <h2 className="mt-[18px] font-display text-[26px] font-extrabold tracking-[-0.03em]">
             {txn.type === "mint"
               ? "Settling your gold"
@@ -178,12 +174,27 @@ function Done({
       <BackHeader title={copy.header} backHref="/" />
       <div className="flex flex-col gap-3.5 px-5 pt-2.5">
         <section className="text-center">
-          <div className="mx-auto grid size-20 place-items-center rounded-full bg-ok text-white">
-            <Icon name="check" size={40} stroke={3} />
-          </div>
-          <h2 className="mt-4 font-display text-[30px] font-extrabold tracking-[-0.03em]">
-            {copy.title}
-          </h2>
+          {txn.type === "mint" ? (
+            // Grains gather into the coin: plays once, when the purchase is confirmed.
+            <Gold3D
+              scene="mint"
+              label="Gold grains gathering into your coin"
+              className="mx-auto block h-[230px] w-full"
+            />
+          ) : (
+            <div className="mx-auto grid size-20 place-items-center rounded-full bg-ink text-cream">
+              <Icon name="check" size={40} stroke={3} />
+            </div>
+          )}
+          {txn.type === "mint" ? (
+            <h2 className="mt-2 font-display text-[44px] leading-[1.02] font-extrabold tracking-[-0.045em]">
+              {g} g<span className="block text-[32px] text-gold">is yours.</span>
+            </h2>
+          ) : (
+            <h2 className="mt-4 font-display text-[30px] font-extrabold tracking-[-0.03em]">
+              {copy.title}
+            </h2>
+          )}
           <p className="mt-1.5 text-ink-soft">{copy.sub}</p>
         </section>
         <GoldCard
@@ -197,7 +208,7 @@ function Done({
         />
         <Panel className="px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <RoundIcon name="shield" tone="bg-sage text-ok" size={36} />
+            <RoundIcon name="shield" tone="bg-ink text-cream" size={36} />
             <p className="text-sm leading-[1.45] text-ink-soft">
               {txn.type === "mint"
                 ? "The vault confirmed your grams. Settled spot, in one ledger transaction"

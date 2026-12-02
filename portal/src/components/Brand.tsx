@@ -17,14 +17,20 @@ export function Seal({ height = 22 }: { height?: number }) {
   );
 }
 
-/** "MOHAR + seal · Partner Portal": the same wordmark as MOHAR Bank and MOHAR Wallet. */
+/**
+ * The mohar logo (brand kit, logo B), "mohar" in Poppins 800 with the seal tight beside it, then
+ * "Partner Portal": the same wordmark as MOHAR Bank and MOHAR Wallet.
+ */
 export function Wordmark({ size = 22 }: { size?: number }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className="font-mark leading-none text-ink" style={{ fontSize: size }}>
-        MOHAR
+    <span className="inline-flex items-center gap-0.5">
+      <span
+        className="font-mark leading-none font-extrabold tracking-[-0.04em] text-ink"
+        style={{ fontSize: size }}
+      >
+        mohar
       </span>
-      <Seal height={Math.round(size * 0.9)} />
+      <Seal height={Math.round(size * 1.05)} />
       <span className="ml-1 text-xs font-semibold text-ink-faint">Partner Portal</span>
     </span>
   );
