@@ -37,7 +37,8 @@ export default async function Verify() {
           <h2 className="font-display text-[40px] leading-[1.02] font-extrabold tracking-[-0.045em]">
             Every gram.
             <span className="block text-night-gold">
-              {balanced ? "Backed." : "Being reconciled."}
+              {/* Never "Backed." before the vault has signed anything to back it with. */}
+              {!reserve ? "Checked soon." : balanced ? "Backed." : "Being reconciled."}
             </span>
           </h2>
           <Gold3D

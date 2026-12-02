@@ -76,6 +76,9 @@ export function mount(canvas: HTMLCanvasElement, scene: GoldScene, options: Scen
     observer.disconnect();
     built.dispose();
     renderer.dispose();
+    // Hand the WebGL context back now: browsers allow only a few at once, and every screen
+    // with gold opens one.
+    renderer.forceContextLoss();
   };
 }
 

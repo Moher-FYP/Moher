@@ -24,6 +24,8 @@ export function Gold3D({
   useEffect(() => {
     let stop: (() => void) | undefined;
     let cancelled = false;
+    // A canvas hidden by CSS (the contour lines on a phone) never starts: no GPU, no battery.
+    if (!ref.current || ref.current.getClientRects().length === 0) return;
     import("@/lib/gold3d")
       .then(({ mount }) => {
         if (!cancelled && ref.current) stop = mount(ref.current, scene, { balanced });
