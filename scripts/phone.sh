@@ -49,13 +49,16 @@ wait_for() {
 
 echo "1/5 Tunnels"
 declare -A URL
+TUNNEL_URL="https://[a-z0-9]+(-[a-z0-9]+)+\\.trycloudflare\\.com"
 for app in bank:3000 wallet:3001 portal:3002; do
   name=${app%%:*} port=${app##*:}
   cloudflared tunnel --no-autoupdate --url "http://localhost:$port" >"$LOGS/tunnel-$name.log" 2>&1 &
 done
 for name in bank wallet portal; do
-  wait_for "$name tunnel" 60 grep -q "trycloudflare.com" "$LOGS/tunnel-$name.log"
-  URL[$name]=$(grep -o "https://[a-z0-9-]*\.trycloudflare\.com" "$LOGS/tunnel-$name.log" | head -1)
+  # The address is words joined by hyphens; cloudflared also logs "trycloudflare.com" earlier.
+  wait_for "$name tunnel" 60 grep -Eq "$TUNNEL_URL" "$LOGS/tunnel-$name.log"
+  URL[$name]=$(grep -Eo "$TUNNEL_URL" "$LOGS/tunnel-$name.log" | head -1)
+  echo "    ${URL[$name]}"
 done
 
 echo "2/5 Chain and contracts"
